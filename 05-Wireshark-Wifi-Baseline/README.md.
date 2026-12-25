@@ -1,0 +1,29 @@
+# Wireshark Wi-Fi Baseline & Protocol Analysis
+
+Practical home Wi-Fi packet capture and protocol analysis lab conducted in Wireshark to establish a traffic baseline, inspect background telemetry, and verify link health.
+
+## Summary & Key Metrics
+- **Interface:** Wi-Fi
+- **Baseline Capture File:** `wireshark_wifi-baseline` (~305 MB / 156,420 packets; excluded from GitHub due to the 100 MB per-file limit)
+- **TCP Retransmissions:** 1,046 / 156,420 packets (**0.7%**), with **0%** adapter packet drops
+  - IPv4 TCP: 1,028 packets (98.3% of retransmissions)
+  - IPv6 TCP: 18 packets (1.7%)
+  - HTTP: 13 packets (1.2%)
+  - TLS: 1 packet (0.1%)
+- **Unfiltered Idle Snapshot:** 165 packets in Protocol Hierarchy (178 total at capture status bar)
+  - IPv6: 86 packets (52.1% — ICMPv6 49, TCP 22)
+  - IPv4: 45 packets (27.3% — TCP 7, TLS 3)
+  - ARP: 30 packets (18.2%)
+  - LLDP: 1 packet (0.6%)
+
+## Methodology & Display Filters
+1. Captured live Wi-Fi traffic and filtered DNS queries (`dns`) to separate normal Microsoft/Azure telemetry (`chinanorth3-0.in.applicationinsights.azure.cn`, `cs.dds.microsoft.com`, `mobile.events.data.microsoft.com`) from anomalous traffic.
+2. Stopped the live capture and filtered `tcp.analysis.retransmission` to separate benign late-ACK spurious retransmissions from severe packet loss.
+3. Opened **Statistics > Protocol Hierarchy** both with the retransmission filter active and with `No display filter` to compare retry composition against full-interface chatter.
+4. Saved the `.pcapng` baseline and PNG evidence locally under `Downloads/cybersecurity_labs`.
+
+## Evidence Screenshots
+- `DNS TEST.png` — DNS query inspection
+- `tcp.analysis.retransmission TEST.png` — Retransmission filter results
+- `tcp.analysis.retransmission TEST with Pro....png` — Protocol Hierarchy scoped to retransmissions
+- `Normal test with out any comands.png` — Unfiltered Protocol Hierarchy baseline
